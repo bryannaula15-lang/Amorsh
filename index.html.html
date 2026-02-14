@@ -1,0 +1,258 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia 💖</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Pantalla inicio */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+/* Nombre */
+.nombre{
+    margin-top:20px;
+    font-size:26px;
+    color:#ff4d6d;
+}
+
+/* Carta */
+.envelope{
+    width:320px;
+    height:220px;
+    margin:20px auto;
+    background:#ff4d6d;
+    position:relative;
+    overflow:hidden;
+}
+
+.letter{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:white;
+    color:black;
+    padding:15px;
+    box-sizing:border-box;
+    transform:translateY(100%);
+    transition:1s;
+    overflow:auto;
+}
+
+.envelope.open .letter{
+    transform:translateY(0);
+}
+
+.foto img{
+    width:230px;
+    border-radius:15px;
+    margin-top:10px;
+}
+
+.contador{
+    margin-top:10px;
+    font-size:16px;
+    background:rgba(255,77,109,0.2);
+    padding:8px;
+    border-radius:10px;
+    display:inline-block;
+}
+
+/* Corazones */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Pétalos */
+.petal{
+    position:fixed;
+    top:-20px;
+    font-size:18px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Fuegos artificiales */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>Una historia de amor... 💖</h1>
+    <button onclick="iniciar()">Comenzar</button>
+</div>
+
+<!-- 🎵 AUDIO MP3 -->
+<audio id="musica" loop>
+   <source src="mor-mor-mor.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="nombre">💖 Evelyn Gabriela Arrobo Moreno 💖</div>
+
+<div class="envelope" id="carta">
+    <div class="letter">
+        <h3>Feliz San Valentín 💌</h3>
+        Mi amor ❤️<br><br>
+        Desde que  comenzó nuestra historia hemos tenido  varios momentos lindos que vivimos en familia .
+        Gracias por caminar conmigo y regalarme nuestra Michifamilia.
+        Prometo amarte hoy, mañana y siempre.<br><br>
+
+        Con todo mi corazón,<br>
+        <b>Bryan Naula</b> 💍
+
+        <div class="foto">
+            <img src="foto.jpg">
+        </div>
+
+        <div class="contador">
+            💑 Juntos desde 09/05/2018:<br>
+            <span id="contador1"></span>
+        </div>
+
+        <br>
+
+        <div class="contador">
+            👨‍👩‍👧 Nuestra Michifamilia desde 02/08/2025:<br>
+            <span id="contador2"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Iniciar experiencia */
+function iniciar(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("musica").play();
+    setTimeout(()=>document.getElementById("carta").classList.add("open"),1500);
+}
+
+/* Contadores reales */
+function calcularTiempo(fechaInicio){
+    const inicio=new Date(fechaInicio);
+    const ahora=new Date();
+
+    let años=ahora.getFullYear()-inicio.getFullYear();
+    let meses=ahora.getMonth()-inicio.getMonth();
+    let dias=ahora.getDate()-inicio.getDate();
+
+    if(dias<0){
+        meses--;
+        dias+=new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+    }
+    if(meses<0){
+        años--;
+        meses+=12;
+    }
+
+    return años+" años, "+meses+" meses y "+dias+" días";
+}
+
+function actualizar(){
+    contador1.innerHTML=calcularTiempo("2018-05-09");
+    contador2.innerHTML=calcularTiempo("2025-08-02");
+}
+setInterval(actualizar,1000);
+actualizar();
+
+/* Corazones */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},600);
+
+/* Pétalos */
+setInterval(()=>{
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌹";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),10000);
+},800);
+
+/* Fuegos artificiales */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    for(let i=0;i<60;i++){
+        let angle=Math.random()*2*Math.PI;
+        let radius=Math.random()*80;
+        ctx.beginPath();
+        ctx.arc(x+Math.cos(angle)*radius,
+                y+Math.sin(angle)*radius,
+                2,0,2*Math.PI);
+        ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+        ctx.fill();
+    }
+}
+
+setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    firework();
+},1500);
+
+</script>
+
+</body>
+</html>
